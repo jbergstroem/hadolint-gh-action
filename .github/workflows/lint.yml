@@ -46,7 +46,7 @@ jobs:
           persist-credentials: false
       - run: curl -Ls "https://github.com/koalaman/shellcheck/releases/download/v${{ env.version }}/shellcheck-v${{ env.version }}.linux.x86_64.tar.xz" | sudo tar -x -J --wildcards --strip-components=1 -C /usr/local/bin "shellcheck*/shellcheck"
         env:
-          version: "0.11.0"
+          version: "0.12.0"
       - run: |
           echo "::add-matcher::.github/matcher-shellcheck.json"
           shellcheck -f gcc -S warning hadolint.sh install.sh lib/*.sh test/*.sh
@@ -59,7 +59,7 @@ jobs:
           persist-credentials: false
       - run: curl -Ls -o shfmt "https://github.com/mvdan/sh/releases/download/v${{ env.version }}/shfmt_v${{ env.version }}_linux_amd64" && chmod +x shfmt && sudo mv shfmt /usr/local/bin
         env:
-          version: "3.13.1"
+          version: "3.15.0"
       - run: shfmt -i 2 -d hadolint.sh install.sh lib/*.sh test/*.sh
 
   typos:
@@ -68,4 +68,4 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: crate-ci/typos@8a48f81b6c64dcfea44b3633223084c4be58ac5f # v1.49.0
+      - uses: crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba # v1.53.0
